@@ -1,0 +1,62 @@
+import random
+
+def play_hangman():
+    # 1. Predefined list of 5 words
+    word_list = ["python", "keyboard", "mountain", "ocean", "galaxy"]
+    
+    # Select a random word from the list
+    chosen_word = random.choice(word_list)
+    
+    # 2. Game variables
+    guessed_letters = []
+    incorrect_guesses_allowed = 6
+    
+    print("Welcome to Hangman!")
+    print("Can you guess the word before you run out of attempts?")
+    
+    # 3. Main game loop (while loop)
+    while incorrect_guesses_allowed > 0:
+        # Create the display string (e.g., "_ y t _ _ n")
+        display_word = ""
+        for letter in chosen_word:
+            if letter in guessed_letters:
+                display_word += letter + " "
+            else:
+                display_word += "_ "
+                
+        print(f"\nWord: {display_word}")
+        print(f"Incorrect guesses left: {incorrect_guesses_allowed}")
+        
+        # Check for win condition
+        if "_" not in display_word:
+            print(f"\nCongratulations! You guessed the word: {chosen_word}")
+            break
+            
+        # 4. Get player input
+        guess = input("Guess a single letter: ").lower()
+        
+        # Input validation (if-else)
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please enter exactly one letter from the alphabet.")
+            continue
+        elif guess in guessed_letters:
+            print(f"You already guessed '{guess}'. Try a different letter.")
+            continue
+            
+        # Add the valid guess to our list of guessed letters
+        guessed_letters.append(guess)
+        
+        # Check if the guess is correct or incorrect
+        if guess in chosen_word:
+            print("Good job! That letter is in the word.")
+        else:
+            print(f"Sorry, '{guess}' is not in the word.")
+            incorrect_guesses_allowed -= 1
+            
+    # If the loop finishes because incorrect_guesses_allowed hit 0
+    else:
+        print(f"\nGame Over! You ran out of guesses. The word was: {chosen_word}")
+
+# Run the game
+if _name_ == "_main_":
+    play_hangman()
